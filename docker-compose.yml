@@ -1,0 +1,73 @@
+version: '3.9'
+
+services:
+  # Backend FastAPI service
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: dealsense-backend
+    ports:
+      - "8000:8000"
+    environment:
+      # Add your environment variables here
+      - PYTHONUNBUFFERED=1
+      - PORT=8000
+      # Example (uncomment and fill with actual values):
+      # - AZURE_SEARCH_SERVICE=your-service
+      # - OPENAI_API_KEY=your-key
+      # - REDIS_URL=redis://redis:6379
+    volumes:
+      # For development - uncomment to auto-reload on code changes
+      # - ./backend:/app/backend
+      # For data persistence
+      - backend-data:/app/backend/data
+    networks:
+      - dealsense-network
+    depends_on:
+      redis:
+        condition: service_started
+    restart: unless-stopped
+
+  # Frontend React + Express server
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: dealsense-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - VITE_API_URL=http://backend:8000
+    depends_on:
+      - backend
+    networks:
+      - dealsense-network
+    restart: unless-stopped
+
+  # Redis for caching and real-time features
+  redis:
+    image: redis:7-alpine
+    container_name: dealsense-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - dealsense-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  dealsense-network:
+    driver: bridge
+
+volumes:
+  backend-data:
+  redis-data:

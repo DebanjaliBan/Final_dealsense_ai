@@ -2,6 +2,43 @@
 
 An AI-powered sales assistant that leverages meeting notes (MoMs) to provide intelligent insights and automate post-call documentation.
 
+---
+
+## ⚡ Quick Start (3 Options)
+
+### 🌐 **Option 1: GitHub Codespaces** (Recommended - No Installation!)
+Click to open in browser - fully configured environment:
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/DBandyopadhyay/Final_dealsense_ai)
+
+Or manually:
+1. Go to GitHub repo → **Code** → **Codespaces** → **Create codespace on main**
+2. Wait 2-3 minutes for setup
+3. In terminal: `python -m uvicorn backend.api:app --host 0.0.0.0 --port 8000 --reload`
+4. In new terminal: `cd ui/seller_panel && npm run dev`
+5. Click "Open in Browser" for ports 3000 and 8000
+
+### 🐳 **Option 2: Docker** (Local, Isolated)
+```bash
+docker-compose up
+```
+See [DOCKER_SETUP.md](DOCKER_SETUP.md)
+
+### 💻 **Option 3: Local Setup**
+Requires Python 3.10+ and Node.js 18+
+```bash
+# Backend
+pip install -r requirements.txt
+python -m uvicorn backend.api:app --host 0.0.0.0 --port 8000 --reload
+
+# Frontend (new terminal)
+cd ui/seller_panel
+npm install
+npm run dev
+```
+
+---
+
 ## Architecture Overview
 
 | Flow Step          | Azure Service                      | Purpose                     |
